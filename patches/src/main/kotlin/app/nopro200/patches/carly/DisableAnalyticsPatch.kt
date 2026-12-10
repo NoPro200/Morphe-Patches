@@ -5,6 +5,7 @@ import app.morphe.patcher.patch.patch
 import app.nopro200.patches.shared.COMPATIBILITY_CARLY
 
 private val SETUP_FINGERPRINTS = listOf(
+    SetupAnalyticServicesFingerprint,
     SetupAdjustFingerprint,
     SetupCrashlyticsFingerprint,
     SetupCustomerIOFingerprint,

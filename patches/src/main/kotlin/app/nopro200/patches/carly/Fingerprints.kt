@@ -11,6 +11,12 @@ private const val PREFERENCE_HELPER = "Lcom/ivini/carly2/preference/PreferenceHe
  * Emptying them leaves the surrounding coroutine intact, so the vehicle manager and the update
  * check still run.
  */
+object SetupAnalyticServicesFingerprint : Fingerprint(
+    definingClass = APPLICATION_CLASS,
+    name = "setupAnalyticServices",
+    returnType = "V",
+)
+
 object SetupAdjustFingerprint : Fingerprint(
     definingClass = APPLICATION_CLASS,
     name = "setupAdjust",
