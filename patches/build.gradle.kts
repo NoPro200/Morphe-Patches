@@ -16,7 +16,7 @@ patches {
     about {
         name = "NoPro200's Patches"
         description = "Patches for apps I like"
-        source = "https://github.com/NoPro200/Morphe-Patches-Private"
+        source = "https://github.com/NoPro200/Morphe-Patches"
         author = "NoPro200"
         contact = "na"
         website = "na"

@@ -1,21 +1,21 @@
-## [1.0.2](https://github.com/NoPro200/Morphe-Patches-Private/compare/v1.0.1...v1.0.2) (2026-12-10)
+## [1.0.2](https://github.com/NoPro200/Morphe-Patches/compare/v1.0.1...v1.0.2) (2026-12-10)
 
 ### 🐛 Bug Fixes
 
-* sign release bundles ([c878cab](https://github.com/NoPro200/Morphe-Patches-Private/commit/c878cabc88dcf97745540ac8a3d76ab026c2f4ad))
+* sign release bundles ([c878cab](https://github.com/NoPro200/Morphe-Patches/commit/c878cabc88dcf97745540ac8a3d76ab026c2f4ad))
 
-## [1.0.1](https://github.com/NoPro200/Morphe-Patches-Private/compare/v1.0.0...v1.0.1) (2026-12-10)
+## [1.0.1](https://github.com/NoPro200/Morphe-Patches/compare/v1.0.0...v1.0.1) (2026-12-10)
 
 ### 🐛 Bug Fixes
 
-* blank setupAnalyticServices itself in the analytics patch ([2a9d09f](https://github.com/NoPro200/Morphe-Patches-Private/commit/2a9d09fa4b70761267d16d671559d3610ac2e934))
+* blank setupAnalyticServices itself in the analytics patch ([2a9d09f](https://github.com/NoPro200/Morphe-Patches/commit/2a9d09fa4b70761267d16d671559d3610ac2e934))
 
 ## 1.0.0 (2026-12-10)
 
 ### ✨ New Features
 
-* initial release of NoPro200's Patches with Carly patches ([00d0da1](https://github.com/NoPro200/Morphe-Patches-Private/commit/00d0da13971a22b910863d06419211a40d4bf92d))
+* initial release of NoPro200's Patches with Carly patches ([00d0da1](https://github.com/NoPro200/Morphe-Patches/commit/00d0da13971a22b910863d06419211a40d4bf92d))
 
 ### 🐛 Bug Fixes
 
-* restore executable bit on gradlew and readme generator ([3de88e0](https://github.com/NoPro200/Morphe-Patches-Private/commit/3de88e00f8c055a8b7bb18554402437e7cc1822f))
+* restore executable bit on gradlew and readme generator ([3de88e0](https://github.com/NoPro200/Morphe-Patches/commit/3de88e00f8c055a8b7bb18554402437e7cc1822f))
