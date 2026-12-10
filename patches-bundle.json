@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-10T13:40:22",
-  "description": "## 1.0.0 (2026-12-10)\n\n### ✨ New Features\n\n* initial release of NoPro200's Patches with Carly patches ([00d0da1](https://github.com/NoPro200/morphe-patches/commit/00d0da13971a22b910863d06419211a40d4bf92d))\n\n### 🐛 Bug Fixes\n\n* restore executable bit on gradlew and readme generator ([3de88e0](https://github.com/NoPro200/morphe-patches/commit/3de88e00f8c055a8b7bb18554402437e7cc1822f))",
-  "download_url": "https://github.com/NoPro200/morphe-patches/releases/download/v1.0.0/patches-1.0.0.mpp",
+  "created_at": "2026-12-10T13:47:10",
+  "description": "## [1.0.1](https://github.com/NoPro200/morphe-patches/compare/v1.0.0...v1.0.1) (2026-12-10)\n\n### 🐛 Bug Fixes\n\n* blank setupAnalyticServices itself in the analytics patch ([2a9d09f](https://github.com/NoPro200/morphe-patches/commit/2a9d09fa4b70761267d16d671559d3610ac2e934))",
+  "download_url": "https://github.com/NoPro200/morphe-patches/releases/download/v1.0.1/patches-1.0.1.mpp",
   "signature_download_url": "",
-  "version": "1.0.0"
+  "version": "1.0.1"
 }
