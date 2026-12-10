@@ -14,6 +14,9 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
 </a>
 
+> [!WARNING]
+> **Use at your own risk.** These patches are unofficial and not affiliated with the app developers. Back up your data before patching, and expect things to break after app updates.
+
 ## 🌿 Branches
 
 `main` carries stable releases. `dev` is the development branch and produces prereleases; Morphe Manager can follow it if you want patches early.
