@@ -1,0 +1,40 @@
+# 🧩 NoPro200's Patches
+
+[Morphe](https://morphe.software) patches by NoPro200.
+
+## ❓ About
+
+Patches for apps I like.
+
+### How to use these patches
+
+Click the button below, or manually add this repo url to Morphe Manager: https://github.com/NoPro200/morphe-patches
+
+<a href="https://morphe.software/add-source?github=NoPro200/morphe-patches">
+  <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
+</a>
+
+## 🩹 Patches list
+
+<!-- PATCHES_START -->
+
+> **[v1.0.0](https://github.com/NoPro200/morphe-patches/releases/tag/v1.0.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**2 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+
+| # | App | Patches | Version | Package |
+|---|---|---|---|---|
+| 1 | [**Carly — OBD2 car scanner**](PATCHES.md#carly--obd2-car-scanner-comivinibmwhatlite) | 2 | `50.08` | [`com.iViNi.bmwhatLite`](https://play.google.com/store/apps/details?id=com.iViNi.bmwhatLite) |
+
+<!-- PATCHES_END -->
+
+## 🛠️ Building locally
+
+- Run `./gradlew buildAndroid`
+- The built patches `.mpp` file is found in `patches/build/libs/patches-*.mpp`
+- Patch the `.mpp` file using [Morphe-Desktop](https://github.com/MorpheApp/morphe-desktop)
+  like any other patch bundle.
+
+See the [Morphe documentation](https://github.com/MorpheApp/morphe-documentation) for more information.
+
+## 📜 License
+
+NoPro200's Patches are licensed under the [GNU General Public License v3.0](LICENSE)
