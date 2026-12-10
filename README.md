@@ -14,6 +14,10 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
 </a>
 
+## 🌿 Branches
+
+`main` carries stable releases. `dev` is the development branch and produces prereleases; Morphe Manager can follow it if you want patches early.
+
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
