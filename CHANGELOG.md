@@ -1,3 +1,9 @@
+## [1.0.1](https://github.com/NoPro200/morphe-patches/compare/v1.0.0...v1.0.1) (2026-12-10)
+
+### 🐛 Bug Fixes
+
+* blank setupAnalyticServices itself in the analytics patch ([2a9d09f](https://github.com/NoPro200/morphe-patches/commit/2a9d09fa4b70761267d16d671559d3610ac2e934))
+
 ## 1.0.0 (2026-12-10)
 
 ### ✨ New Features
