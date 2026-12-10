@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/NoPro200/Morphe-Patches/compare/v1.0.2...v1.1.0) (2026-12-10)
+
+### ✨ New Features
+
+* **carly:** add AMOLED dark theme patch ([0b380bc](https://github.com/NoPro200/Morphe-Patches/commit/0b380bcf8b4901d778bea9d3e317ddab0c147549))
+
 ## [1.0.2](https://github.com/NoPro200/Morphe-Patches/compare/v1.0.1...v1.0.2) (2026-12-10)
 
 ### 🐛 Bug Fixes

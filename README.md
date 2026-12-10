@@ -24,11 +24,11 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.0.2](https://github.com/NoPro200/Morphe-Patches/releases/tag/v1.0.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**2 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.1.0](https://github.com/NoPro200/Morphe-Patches/releases/tag/v1.1.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**3 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Carly — OBD2 car scanner**](PATCHES.md#carly--obd2-car-scanner-comivinibmwhatlite) | 2 | `50.08` | [`com.iViNi.bmwhatLite`](https://play.google.com/store/apps/details?id=com.iViNi.bmwhatLite) |
+| 1 | [**Carly — OBD2 car scanner**](PATCHES.md#carly--obd2-car-scanner-comivinibmwhatlite) | 3 | `50.08` | [`com.iViNi.bmwhatLite`](https://play.google.com/store/apps/details?id=com.iViNi.bmwhatLite) |
 <!-- PATCHES_END -->
 
 ## 🛠️ Building locally
