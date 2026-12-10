@@ -106,6 +106,51 @@ object IsAnyBrandUnlockedFingerprint : Fingerprint(
     parameters = listOf("Ljava/util/List;", PREFERENCE_HELPER),
 )
 
+private const val COLOURS_CLASS = "Lcom/ivini/ui/theme/ColorsKt;"
+
+/** Background colours, used by the AMOLED patch. All are plain getters returning a packed colour. */
+object CarlyBackgroundDarkFingerprint : Fingerprint(
+    definingClass = COLOURS_CLASS,
+    name = "getCarlyBackgroundDark",
+    returnType = "J",
+)
+
+object CarlyBackgroundGreyLightFingerprint : Fingerprint(
+    definingClass = COLOURS_CLASS,
+    name = "getCarlyBackgroundGreyLight",
+    returnType = "J",
+)
+
+object CarlyBackgroundLightFingerprint : Fingerprint(
+    definingClass = COLOURS_CLASS,
+    name = "getCarlyBackgroundLight",
+    returnType = "J",
+)
+
+object CarlyGrey85Fingerprint : Fingerprint(
+    definingClass = COLOURS_CLASS,
+    name = "getCarlyGrey85",
+    returnType = "J",
+)
+
+object CarlyGrey50Fingerprint : Fingerprint(
+    definingClass = COLOURS_CLASS,
+    name = "getCarlyGrey50",
+    returnType = "J",
+)
+
+object CarlyGrey80Fingerprint : Fingerprint(
+    definingClass = COLOURS_CLASS,
+    name = "getCarlyGrey80",
+    returnType = "J",
+)
+
+object CarlySeparatorBackgroundFingerprint : Fingerprint(
+    definingClass = COLOURS_CLASS,
+    name = "getCarlySeparatorBackground",
+    returnType = "J",
+)
+
 /** The single check the rest of the app asks to decide between the Lite and Pro feature set. */
 object IsFullVersionOrEquivalentFingerprint : Fingerprint(
     definingClass = "Lcom/ivini/maindatamanager/MainDataManager;",
