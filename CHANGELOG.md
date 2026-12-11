@@ -1,3 +1,9 @@
+## [1.3.4](https://github.com/NoPro200/Morphe-Patches/compare/v1.3.3...v1.3.4) (2026-12-11)
+
+### 🐛 Bug Fixes
+
+* **carly:** widen AMOLED coverage to every remaining surface ([bc06806](https://github.com/NoPro200/Morphe-Patches/commit/bc06806bb8bd8cd2a1db2444410856da3bc81729))
+
 ## [1.3.3](https://github.com/NoPro200/Morphe-Patches/compare/v1.3.2...v1.3.3) (2026-12-11)
 
 ### 🐛 Bug Fixes
