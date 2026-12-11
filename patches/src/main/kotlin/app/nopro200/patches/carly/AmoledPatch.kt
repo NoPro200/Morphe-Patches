@@ -1,11 +1,15 @@
 package app.nopro200.patches.carly
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.listDecodableFiles
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceXml
 import app.morphe.patches.all.misc.resources.addAppResources
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.all.misc.resources.localesDefault
 import app.morphe.patches.all.misc.resources.setAddResourceLocale
+import app.morphe.patcher.xml.ResourceXml
+import app.morphe.patcher.xml.XmlElement
 import app.nopro200.patches.shared.COMPATIBILITY_CARLY
 
 /**
@@ -32,6 +36,58 @@ private val AMOLED_COLOURS = mapOf(
     CarlySeparatorBackgroundFingerprint to SEPARATOR_BLACK,
 )
 
+/**
+ * Most of the app is XML/DataBinding, and many of its drawables hardcode the navy palette as hex
+ * literals instead of pointing at the colour resources. The page backgrounds, the bottom navigation
+ * gradient and the icon tiles are all drawables like this, so they have to be rewritten as well.
+ *
+ * Only the background tones are mapped. The text/steel and border tones (`#ff99a3b5`, `#ffacb5c5`,
+ * `#ff535966`, `#ff494d57`) and the accents stay, so nothing becomes unreadable. Values are matched
+ * with any alpha, so `#ff...` and a translucent variant of the same RGB are both caught.
+ */
+private val NAVY_TO_BLACK = mapOf(
+    "131720" to "000000", // carlyBackgroundDark
+    "363c4c" to "0d0d0d", // carlyBackgroundLight
+    "3e434e" to "000000", // carlyGrey50
+    "343942" to "0a0a0a", // carlyGrey60
+    "2e3138" to "050505", // carlyGrey70
+    "24272c" to "000000", // carlyGrey80
+    "1d1f23" to "000000", // carlyGrey85
+    "1a1c1f" to "000000", // carlyGrey90
+    "23262b" to "0a0a0a", // gradient top of background_universal / bottom_navigation_bg
+    "374150" to "000000", // inline tone, no matching resource
+    "353c4d" to "0d0d0d", // inline tone, no matching resource
+    "39414f" to "000000", // inline tone, no matching resource
+)
+
+/**
+ * Rewrites a navy literal to its black equivalent, keeping the alpha of a translucent value.
+ * Returns null when the value is not a colour or is not part of the navy palette.
+ */
+private fun remapNavyColour(value: String?): String? {
+    if (value == null || !value.startsWith("#")) return null
+    val hex = value.substring(1).lowercase()
+    val (alpha, rgb) = when (hex.length) {
+        8 -> hex.substring(0, 2) to hex.substring(2) // AARRGGBB
+        6 -> "ff" to hex // RRGGBB, treat as opaque
+        else -> return null
+    }
+    val mapped = NAVY_TO_BLACK[rgb] ?: return null
+    return "#$alpha$mapped"
+}
+
+/** Walks every element and rewrites the fill/stroke/gradient/solid colours that are navy. */
+private fun ResourceXml.remapNavyColours() {
+    fun walk(element: XmlElement) {
+        element.attributeNames.forEach { name ->
+            val remapped = remapNavyColour(element.attribute(name))
+            if (remapped != null) element.setAttribute(name, remapped)
+        }
+        element.children.forEach(::walk)
+    }
+    walk(root)
+}
+
 @Suppress("unused")
 val amoledPatch = patch(
     name = "AMOLED dark theme",
@@ -44,12 +100,6 @@ val amoledPatch = patch(
     dependsOn(addResourcesPatch)
 
     execute {
-        // The colour getters cover the Compose screens. The XML/DataBinding screens read colour
-        // *resources* through theme attributes instead, so those are overridden too, or most of
-        // the app stays navy.
-        setAddResourceLocale(localesDefault)
-        addAppResources("carly")
-
         AMOLED_COLOURS.forEach { (fingerprint, colour) ->
             fingerprint.method.addInstructions(
                 0,
@@ -58,6 +108,24 @@ val amoledPatch = patch(
                     return-wide v0
                 """,
             )
+        }
+    }
+
+    finalize {
+        // The colour getters cover the Compose screens and the colour resources cover the XML
+        // screens that resolve their surfaces through the theme. The drawables below hardcode the
+        // navy palette, which neither reaches, so they are rewritten in place. Drawables are
+        // decoded on first use, so this belongs in the resource phase, not in execute.
+        setAddResourceLocale(localesDefault)
+        addAppResources("carly")
+
+        listDecodableFiles("res/drawable*/*.xml").forEach { path ->
+            resourceXml(path).use { drawable -> drawable.remapNavyColours() }
+        }
+
+        // A handful of layouts set a navy literal directly on a view instead of a drawable.
+        listDecodableFiles("res/layout*/*.xml").forEach { path ->
+            resourceXml(path).use { layout -> layout.remapNavyColours() }
         }
     }
 }

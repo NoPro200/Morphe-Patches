@@ -99,6 +99,35 @@
       "options": []
     },
     {
+      "name": "Disable notification reminder",
+      "description": "Stops the app from reminding you to enable notifications on the dashboard and after a successful scan. Notifications themselves can still be enabled in the system settings.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.iViNi.bmwhatLite",
+          "name": "Carly — OBD2 car scanner",
+          "description": null,
+          "apkFileType": "XAPK_REQUIRED",
+          "appIconColor": "#EC8502",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "50.08",
+              "versionCodes": {
+                "ARM64_V8A": 50012
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "GmsCore support",
       "description": "Runs the app with GmsCore (microG) instead of Google Play Services, so Google sign-in works without Play Services.",
       "default": true,
