@@ -4,6 +4,12 @@
 
 * **carly:** blacken the navy background PNGs (connect button, feature cards) ([d7fbe85](https://github.com/NoPro200/Morphe-Patches/commit/d7fbe85fccf977221aac34e7556f6893214dcef7))
 
+## [1.3.5](https://github.com/NoPro200/Morphe-Patches/compare/v1.3.4...v1.3.5) (2026-12-11)
+
+### 🐛 Bug Fixes
+
+* **carly:** blacken the navy background PNGs (connect button, feature cards) ([d7fbe85](https://github.com/NoPro200/Morphe-Patches/commit/d7fbe85fccf977221aac34e7556f6893214dcef7))
+
 ## [1.3.4](https://github.com/NoPro200/Morphe-Patches/compare/v1.3.3...v1.3.4) (2026-12-11)
 
 ### 🐛 Bug Fixes
