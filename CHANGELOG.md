@@ -1,3 +1,9 @@
+## [1.3.3](https://github.com/NoPro200/Morphe-Patches/compare/v1.3.2...v1.3.3) (2026-12-11)
+
+### 🐛 Bug Fixes
+
+* **carly:** theme the drawables too and add a notification-reminder patch ([8b7f768](https://github.com/NoPro200/Morphe-Patches/commit/8b7f7685c2b10b613e70a14a29dbc8a88afc4d54))
+
 ## [1.3.2](https://github.com/NoPro200/Morphe-Patches/compare/v1.3.1...v1.3.2) (2026-12-11)
 
 ### 🐛 Bug Fixes
