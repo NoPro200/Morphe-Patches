@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/NoPro200/Morphe-Patches/compare/v1.1.0...v1.2.0) (2026-12-11)
+
+### ✨ New Features
+
+* **carly:** add GmsCore support patch ([baf55c4](https://github.com/NoPro200/Morphe-Patches/commit/baf55c424d41cff4dd261d571b624f7da6bebc77))
+
 ## [1.1.0](https://github.com/NoPro200/Morphe-Patches/compare/v1.0.2...v1.1.0) (2026-12-10)
 
 ### ✨ New Features
