@@ -167,32 +167,170 @@ private fun neutraliseNavyPng(bytes: ByteArray): ByteArray {
 
 /**
  * RGBA PNGs (the adapter cards) have no palette, so the pixels themselves are neutralised: every
- * dark, bluish pixel becomes a darker grey of the same luminance. The image is re-encoded, which is
- * fine because these are flat backgrounds without nine-patch markers.
+ * dark, bluish pixel becomes a darker grey of the same luminance.
+ *
+ * The patcher runtime does not ship java.desktop, so `javax.imageio` is unavailable on the device
+ * and ImageIO cannot be used. Only the subset these files are in is handled — 8-bit, non-interlaced
+ * RGBA — and everything else is returned unchanged. zlib comes from java.base.
  */
 private fun neutraliseRgba(bytes: ByteArray): ByteArray {
-    val source = javax.imageio.ImageIO.read(bytes.inputStream())
+    val chunks = mutableListOf<Pair<String, ByteArray>>()
+    var offset = 8 // signature
+    while (offset + 12 <= bytes.size) {
+        val length = readInt(bytes, offset)
+        val type = String(bytes, offset + 4, 4, Charsets.US_ASCII)
+        val start = offset + 8
+        val end = start + length
+        if (end + 4 > bytes.size) return bytes
+        chunks += type to bytes.copyOfRange(start, end)
+        offset = end + 4
+        if (type == "IEND") break
+    }
+
+    val ihdr = chunks.firstOrNull { it.first == "IHDR" }?.second ?: return bytes
+    if (ihdr.size < 13) return bytes
+    val width = readInt(ihdr, 0)
+    val height = readInt(ihdr, 4)
+    val bitDepth = ihdr[8].toInt() and 0xFF
+    val colorType = ihdr[9].toInt() and 0xFF
+    val interlace = ihdr[12].toInt() and 0xFF
+    if (width <= 0 || height <= 0 || bitDepth != 8 || colorType != 6 || interlace != 0) return bytes
+
+    // Inflate the concatenated image data.
+    val idat = java.io.ByteArrayOutputStream()
+    chunks.filter { it.first == "IDAT" }.forEach { idat.write(it.second) }
+    val inflater = java.util.zip.Inflater()
+    inflater.setInput(idat.toByteArray())
+    val rowLength = 1 + width * 4
+    val raw = ByteArray(rowLength * height)
+    var filled = 0
+    while (!inflater.finished() && filled < raw.size) {
+        val n = inflater.inflate(raw, filled, raw.size - filled)
+        if (n == 0) break
+        filled += n
+    }
+    inflater.end()
+    if (filled < raw.size) return bytes
+
+    val bpp = 4
     var changed = false
-    for (y in 0 until source.height) {
-        for (x in 0 until source.width) {
-            val argb = source.getRGB(x, y)
-            val a = (argb ushr 24) and 0xFF
-            if (a == 0) continue
-            val r = (argb ushr 16) and 0xFF
-            val g = (argb ushr 8) and 0xFF
-            val b = argb and 0xFF
+    for (y in 0 until height) {
+        val rowStart = y * rowLength
+        val filter = raw[rowStart].toInt() and 0xFF
+        for (x in 0 until width * bpp) {
+            val i = rowStart + 1 + x
+            val left = if (x >= bpp) raw[i - bpp].toInt() and 0xFF else 0
+            val up = if (y > 0) raw[i - rowLength].toInt() and 0xFF else 0
+            val upLeft = if (y > 0 && x >= bpp) raw[i - rowLength - bpp].toInt() and 0xFF else 0
+            val value = raw[i].toInt() and 0xFF
+            val restored = when (filter) {
+                0 -> value
+                1 -> value + left
+                2 -> value + up
+                3 -> value + ((left + up) ushr 1)
+                4 -> value + paeth(left, up, upLeft)
+                else -> value
+            }
+            raw[i] = restored.toByte()
+        }
+    }
+
+    for (y in 0 until height) {
+        val pixelBase = y * rowLength + 1
+        for (x in 0 until width) {
+            val i = pixelBase + x * bpp
+            if ((raw[i + 3].toInt() and 0xFF) == 0) continue
+            val r = raw[i].toInt() and 0xFF
+            val g = raw[i + 1].toInt() and 0xFF
+            val b = raw[i + 2].toInt() and 0xFF
             val luminance = r * 0.299 + g * 0.587 + b * 0.114
             if (luminance < 120 && b > r) {
                 val grey = (luminance * 0.45).toInt().coerceIn(0, 255)
-                source.setRGB(x, y, (a shl 24) or (grey shl 16) or (grey shl 8) or grey)
+                raw[i] = grey.toByte()
+                raw[i + 1] = grey.toByte()
+                raw[i + 2] = grey.toByte()
                 changed = true
             }
         }
     }
     if (!changed) return bytes
+
+    // Re-filter every row with filter type 0 (None) and deflate again.
+    val filtered = ByteArray(raw.size)
+    for (y in 0 until height) {
+        val dst = y * rowLength
+        filtered[dst] = 0
+        System.arraycopy(raw, dst + 1, filtered, dst + 1, rowLength - 1)
+    }
+    val deflater = java.util.zip.Deflater()
+    deflater.setInput(filtered)
+    deflater.finish()
+    val idatOut = java.io.ByteArrayOutputStream()
+    val buffer = ByteArray(64 * 1024)
+    while (!deflater.finished()) {
+        val n = deflater.deflate(buffer)
+        if (n == 0) break
+        idatOut.write(buffer, 0, n)
+    }
+    deflater.end()
+    val newIdat = idatOut.toByteArray()
+
+    // Rebuild: signature, then the original chunks with the image data replaced.
     val out = java.io.ByteArrayOutputStream()
-    javax.imageio.ImageIO.write(source, "png", out)
+    out.write(bytes, 0, 8)
+    var wroteIdat = false
+    for ((type, data) in chunks) {
+        when {
+            type == "IDAT" && !wroteIdat -> {
+                writeChunk(out, type, newIdat)
+                wroteIdat = true
+            }
+            type == "IDAT" -> Unit // later IDATs are merged into the one above
+            else -> writeChunk(out, type, data)
+        }
+        if (type == "IEND") break
+    }
     return out.toByteArray()
+}
+
+private fun readInt(bytes: ByteArray, at: Int): Int =
+    ((bytes[at].toInt() and 0xFF) shl 24) or
+        ((bytes[at + 1].toInt() and 0xFF) shl 16) or
+        ((bytes[at + 2].toInt() and 0xFF) shl 8) or
+        (bytes[at + 3].toInt() and 0xFF)
+
+private fun writeChunk(out: java.io.ByteArrayOutputStream, type: String, data: ByteArray) {
+    val typeBytes = type.toByteArray(Charsets.US_ASCII)
+    out.write(
+        byteArrayOf(
+            (data.size ushr 24).toByte(),
+            (data.size ushr 16).toByte(),
+            (data.size ushr 8).toByte(),
+            data.size.toByte(),
+        ),
+    )
+    out.write(typeBytes)
+    out.write(data)
+    val crc = java.util.zip.CRC32()
+    crc.update(typeBytes)
+    crc.update(data)
+    val value = crc.value.toInt()
+    out.write(
+        byteArrayOf(
+            (value ushr 24).toByte(),
+            (value ushr 16).toByte(),
+            (value ushr 8).toByte(),
+            value.toByte(),
+        ),
+    )
+}
+
+private fun paeth(a: Int, b: Int, c: Int): Int {
+    val p = a + b - c
+    val pa = kotlin.math.abs(p - a)
+    val pb = kotlin.math.abs(p - b)
+    val pc = kotlin.math.abs(p - c)
+    return if (pa <= pb && pa <= pc) a else if (pb <= pc) b else c
 }
 
 private fun updateCrc(bytes: ByteArray, offset: Int, length: Int) {

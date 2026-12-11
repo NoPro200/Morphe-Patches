@@ -133,13 +133,7 @@ tasks {
         // FileInputStream.readNBytes(int) is JDK 9+ (Android only has it since API 33).
         // The check matches the owner class of the missing reference, so ignoring the two
         // owners is as narrow as it gets.
-        ignoreClasses = listOf(
-            "sun.misc.Unsafe",
-            "java.io.FileInputStream",
-            "javax.imageio.ImageIO",
-            "java.awt.image.BufferedImage",
-            "java.awt.image.RenderedImage",
-        )
+        ignoreClasses = listOf("sun.misc.Unsafe", "java.io.FileInputStream")
         // Only used to show source lines in the report.
         sourcesDirs = sourceSets["main"].allSource.sourceDirectories
         reports.text.outputLocation = layout.buildDirectory.file("reports/animalsniffer/patches.text")
