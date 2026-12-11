@@ -11,6 +11,7 @@ import app.morphe.patches.all.misc.resources.localesDefault
 import app.morphe.patches.all.misc.resources.setAddResourceLocale
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
 import app.morphe.patches.shared.misc.settings.preference.BasePreferenceScreen
+import app.morphe.patches.shared.misc.settings.preference.IntentPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.settingsPatch
 import app.morphe.util.ResourceGroup
@@ -149,17 +150,24 @@ val carlySettingsPatch = patch(
  * Screens and preferences of the Morphe settings.
  */
 object PreferenceScreen : BasePreferenceScreen(rootScreenLayout = "@layout/morphe_preference_with_icon") {
-    private val APP = Group("morphe_settings_group_app")
+    private val INTEGRATIONS = Group("morphe_settings_group_integrations")
 
     /**
      * The root screen, shown first.
      */
-    val MAIN = rootScreen(key = "morphe_main_screen", icon = "morphe", group = APP)
+    val MAIN = rootScreen(key = "morphe_main_screen", icon = "morphe", group = INTEGRATIONS)
 
     init {
-        // The shared settings the extension's settings screen exposes.
         MAIN.addPreferences(
             SwitchPreference("morphe_show_menu_icons"),
+            IntentPreference(
+                "microg_settings",
+                summaryKey = "microg_settings_summary",
+                intent = IntentPreference.Intent("", "org.microg.gms.ui.SettingsActivity") {
+                    "app.revanced.android.gms"
+                },
+            ),
+            SwitchPreference("morphe_gms_core_battery_optimization_dialog"),
         )
     }
 
