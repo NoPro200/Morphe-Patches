@@ -1,3 +1,9 @@
+## [1.3.6](https://github.com/NoPro200/Morphe-Patches/compare/v1.3.5...v1.3.6) (2026-12-11)
+
+### 🐛 Bug Fixes
+
+* **carly:** decode RGBA PNGs without java.desktop ([9eff6b3](https://github.com/NoPro200/Morphe-Patches/commit/9eff6b33007c581e21acc2a0d8885b6b0fefae04))
+
 ## [1.3.5](https://github.com/NoPro200/Morphe-Patches/compare/v1.3.4...v1.3.5) (2026-12-11)
 
 ### 🐛 Bug Fixes
