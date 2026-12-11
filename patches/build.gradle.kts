@@ -100,7 +100,10 @@ tasks {
         group = "verification"
 
         source(extractPatchesClasses)
-        classpath = sourceSets["main"].compileClasspath
+        // The runtime classpath is needed because the bundled Morphe patches library
+        // references its own dependencies (guava, kotlinx-coroutines, ...) which are
+        // not Android APIs and would otherwise be reported as missing.
+        classpath = sourceSets["main"].compileClasspath + configurations["runtimeClasspath"]
         animalsnifferSignatures = configurations["signature"]
         animalsnifferClasspath = configurations["animalsniffer"]
         // Only used to show source lines in the report.
