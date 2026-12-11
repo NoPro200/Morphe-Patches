@@ -1,3 +1,9 @@
+## [1.3.2](https://github.com/NoPro200/Morphe-Patches/compare/v1.3.1...v1.3.2) (2026-12-11)
+
+### 🐛 Bug Fixes
+
+* **carly:** apply AMOLED to the XML screens and enable it by default ([c4b1ced](https://github.com/NoPro200/Morphe-Patches/commit/c4b1cedcc95ce59341f8f707b6c5a1355a468133))
+
 ## [1.3.1](https://github.com/NoPro200/Morphe-Patches/compare/v1.3.0...v1.3.1) (2026-12-11)
 
 ### 🐛 Bug Fixes
