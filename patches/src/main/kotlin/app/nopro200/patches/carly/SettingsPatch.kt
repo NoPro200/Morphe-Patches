@@ -17,8 +17,11 @@ import app.morphe.patches.shared.misc.settings.settingsPatch
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
 import app.nopro200.patches.shared.COMPATIBILITY_CARLY
+import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.util.MethodUtil
 
 private const val EXTENSION_CLASS = "Lapp/nopro200/extension/settings/CarlyActivityHook;"
+private const val BASE_ACTIVITY_HOOK_CLASS = "Lapp/morphe/extension/shared/settings/BaseActivityHook;"
 
 private val preferences = mutableSetOf<BasePreference>()
 
@@ -83,7 +86,9 @@ val carlySettingsPatch = patch(
     dependsOn(settingsResourcePatch, addResourcesPatch)
 
     execute {
-        // Reuse GoogleApiActivity as the settings host.
+        // Reuse GoogleApiActivity as the settings host. Mirror of the official injection:
+        // onCreate is gutted to just run the extension, and the class's own methods that
+        // depend on its original flow are dropped, since onCreate no longer runs them.
         GoogleApiActivityOnCreateFingerprint.let {
             val classDef = it.classDef
             val method = it.method
@@ -93,6 +98,21 @@ val carlySettingsPatch = patch(
                 """
                     invoke-super { p0, p1 }, ${classDef.superclass}->onCreate(Landroid/os/Bundle;)V
                     invoke-static { p0 }, $EXTENSION_CLASS->initialize(Landroid/app/Activity;)V
+                    return-void
+                """,
+            )
+
+            classDef.methods.removeIf { m -> m != method && !MethodUtil.isConstructor(m) }
+
+            // Let the extension override the language of the settings.
+            classDef.addMethod(
+                name = "attachBaseContext",
+                accessFlags = listOf(AccessFlags.PROTECTED),
+                parameters = listOf("Landroid/content/Context;"),
+                smali = """
+                    invoke-static { p1 }, $BASE_ACTIVITY_HOOK_CLASS->getAttachBaseContext(Landroid/content/Context;)Landroid/content/Context;
+                    move-result-object p1
+                    invoke-super { p0, p1 }, ${classDef.superclass}->attachBaseContext(Landroid/content/Context;)V
                     return-void
                 """,
             )
