@@ -106,6 +106,13 @@ tasks {
         classpath = sourceSets["main"].compileClasspath + configurations["runtimeClasspath"]
         animalsnifferSignatures = configurations["signature"]
         animalsnifferClasspath = configurations["animalsniffer"]
+        // The bundled patches library and its transitive dependencies (e.g. the Morphe
+        // patcher) contain desktop-only helper classes that use JDK APIs which do not
+        // exist on Android: sun.misc.Unsafe is never part of android.jar at all, and
+        // FileInputStream.readNBytes(int) is JDK 9+ (Android only has it since API 33).
+        // The check matches the owner class of the missing reference, so ignoring the two
+        // owners is as narrow as it gets.
+        ignoreClasses = listOf("sun.misc.Unsafe", "java.io.FileInputStream")
         // Only used to show source lines in the report.
         sourcesDirs = sourceSets["main"].allSource.sourceDirectories
         reports.text.outputLocation = layout.buildDirectory.file("reports/animalsniffer/patches.text")
