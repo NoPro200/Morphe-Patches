@@ -21,4 +21,10 @@
     <color name="carlyGrey70">#FF050505</color>
     <color name="carlyButtonPassive">#FF0A0A0A</color>
     <color name="carlySeparatorBackground">#FF2A2A2A</color>
+    <!-- Borders/shadows: dark enough to stay visible against black, but no longer light grey. -->
+    <color name="carlyGrey30">#FF1A1A1A</color>
+    <color name="carlyGrey40">#FF141414</color>
+    <!-- Light surfaces used as backgrounds (subscription brand selection, remech banner). -->
+    <color name="colorGrey">#FF0D0D0D</color>
+    <color name="carlyRemechBg">#FF0D0D0D</color>
 </resources>

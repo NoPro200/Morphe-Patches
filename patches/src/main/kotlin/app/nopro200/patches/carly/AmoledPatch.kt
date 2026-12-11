@@ -54,10 +54,22 @@ private val NAVY_TO_BLACK = mapOf(
     "24272c" to "000000", // carlyGrey80
     "1d1f23" to "000000", // carlyGrey85
     "1a1c1f" to "000000", // carlyGrey90
+    "202631" to "0a0a0a", // carlyButtonPassive
     "23262b" to "0a0a0a", // gradient top of background_universal / bottom_navigation_bg
-    "374150" to "000000", // inline tone, no matching resource
-    "353c4d" to "0d0d0d", // inline tone, no matching resource
-    "39414f" to "000000", // inline tone, no matching resource
+    // Off-palette navy tones baked into individual drawables (card fills, icon details,
+    // dialog gradients). None has a matching resource, but they are all dark surfaces.
+    "374150" to "000000",
+    "353c4d" to "0d0d0d",
+    "39414f" to "000000",
+    "14171f" to "000000",
+    "15171d" to "000000",
+    "14161c" to "000000",
+    "20242d" to "050505",
+    "22252f" to "050505",
+    "333a42" to "0d0d0d",
+    "292d33" to "050505",
+    "0d0700" to "000000",
+    "191919" to "000000",
 )
 
 /**
@@ -126,6 +138,11 @@ val amoledPatch = patch(
         // A handful of layouts set a navy literal directly on a view instead of a drawable.
         listDecodableFiles("res/layout*/*.xml").forEach { path ->
             resourceXml(path).use { layout -> layout.remapNavyColours() }
+        }
+
+        // Colour state lists can carry their own literals (selection/tint colours).
+        listDecodableFiles("res/color*/*.xml").forEach { path ->
+            resourceXml(path).use { selector -> selector.remapNavyColours() }
         }
     }
 }
