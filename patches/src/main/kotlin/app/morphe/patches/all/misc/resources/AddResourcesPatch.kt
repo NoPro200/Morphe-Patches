@@ -40,6 +40,13 @@ import java.util.Locale
 import java.util.logging.Logger
 import javax.xml.parsers.SAXParserFactory
 
+/**
+ * Only the default (English) strings, for bundles that ship no translations.
+ */
+internal val localesDefault = listOf(
+    AppLocale("", ""), // Default English locale. Must be first.
+)
+
 internal val localesYouTube = listOf(
     AppLocale("", ""), // Default English locale. Must be first.
     AppLocale("af-rZA", "af"),

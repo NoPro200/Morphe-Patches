@@ -297,4 +297,7 @@ If you want the most trouble free experience, then &lt;b>uninstall&lt;/b> this a
     <string name="morphe_settings_delete">Delete</string>
     <string name="morphe_settings_remove">Remove</string>
     <string name="morphe_settings_update">Update</string>
+    <string name="morphe_settings_group_app_title">App</string>
+    <string name="morphe_settings_group_miscellaneous_title">Miscellaneous</string>
+    <string name="morphe_main_screen_title">Morphe</string>
 </resources>

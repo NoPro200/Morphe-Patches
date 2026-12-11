@@ -49,6 +49,27 @@ animalsniffer {
 tasks {
     val patchesFile = jar.flatMap { it.archiveFile }
 
+    // The translated strings of addresources, converted to JSON at build time, so patching
+    // only has to copy them. Each locale and app gets a file of its own; the settings
+    // framework reads them at runtime.
+    val addResourcesJson = register<JavaExec>("addResourcesJson") {
+        description = "Converts the translated addresources strings to JSON"
+
+        val source = layout.projectDirectory.dir("src/main/resources/addresources")
+        val output = layout.buildDirectory.dir("generated/addresources-json")
+        inputs.dir(source)
+        outputs.dir(output)
+
+        classpath = files(sourceSets["main"].output.classesDirs, configurations["runtimeClasspath"])
+        mainClass.set("app.morphe.patches.all.misc.resources.TranslationsJson")
+        args(source.asFile.path, output.get().asFile.path)
+    }
+
+    processResources {
+        dependsOn(addResourcesJson)
+        from(addResourcesJson.map { it.outputs })
+    }
+
     register<JavaExec>("generatePatchesList") {
         description = "Build patch with patch list"
 
