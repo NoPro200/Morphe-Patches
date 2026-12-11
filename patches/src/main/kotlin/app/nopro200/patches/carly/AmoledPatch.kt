@@ -3,6 +3,7 @@ package app.nopro200.patches.carly
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.listDecodableFiles
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patches.all.misc.resources.addAppResources
 import app.morphe.patches.all.misc.resources.addResourcesPatch
@@ -100,6 +101,111 @@ private fun ResourceXml.remapNavyColours() {
     walk(root)
 }
 
+/**
+ * The connect button and the feature cards are palette PNGs (nine-patch backgrounds), which no XML
+ * rewrite reaches. Their navy is in the palette. Rewrite every dark, bluish palette entry to a
+ * darker grey of the same luminance; light icon strokes and the orange accent stay. The pixel data
+ * and alpha are untouched, only the colour table and its CRC change.
+ *
+ * Only files that are known to be flat navy backgrounds are listed, so photos are left alone.
+ */
+private val NAVY_BACKGROUND_PNGS = listOf(
+    "connection_bg_base",
+    "connection_bg_passive",
+    "connection_bg_active",
+    "feature_card_border_bg",
+    "feature_card_border_small_bg",
+    "carly_universal_adapter_bg",
+    "carly_other_adapter_bg",
+    "health_unknown_button_bg",
+    "ic_overall_health_score_icon_bg",
+)
+
+private fun neutraliseNavyPng(bytes: ByteArray): ByteArray {
+    // colortype lives in the IHDR at byte 25. 3 = palette, 6 = RGBA.
+    val colorType = if (bytes.size > 25) bytes[25].toInt() and 0xFF else -1
+    if (colorType == 6) return neutraliseRgba(bytes)
+    if (colorType != 3) return bytes
+
+    // A palette PNG stores its colour table as an uncompressed "PLTE" chunk; walk the chunks.
+    var offset = 8 // signature
+    while (offset + 12 <= bytes.size) {
+        val length = ((bytes[offset].toInt() and 0xFF) shl 24) or
+            ((bytes[offset + 1].toInt() and 0xFF) shl 16) or
+            ((bytes[offset + 2].toInt() and 0xFF) shl 8) or
+            (bytes[offset + 3].toInt() and 0xFF)
+        val type = String(bytes, offset + 4, 4, Charsets.US_ASCII)
+        val dataStart = offset + 8
+        val dataEnd = dataStart + length
+        if (dataEnd + 4 > bytes.size) break
+
+        if (type == "PLTE") {
+            var changed = false
+            var i = dataStart
+            while (i + 2 < dataEnd) {
+                val r = bytes[i].toInt() and 0xFF
+                val g = bytes[i + 1].toInt() and 0xFF
+                val b = bytes[i + 2].toInt() and 0xFF
+                val luminance = (r * 0.299 + g * 0.587 + b * 0.114)
+                // Dark and even slightly bluish: neutralise to a darker grey of the same luminance.
+                if (luminance < 120 && b > r) {
+                    val grey = (luminance * 0.45).toInt().coerceIn(0, 255)
+                    bytes[i] = grey.toByte()
+                    bytes[i + 1] = grey.toByte()
+                    bytes[i + 2] = grey.toByte()
+                    changed = true
+                }
+                i += 3
+            }
+            if (changed) updateCrc(bytes, offset, length)
+        }
+        if (type == "IEND") break
+        offset = dataEnd + 4
+    }
+    return bytes
+}
+
+/**
+ * RGBA PNGs (the adapter cards) have no palette, so the pixels themselves are neutralised: every
+ * dark, bluish pixel becomes a darker grey of the same luminance. The image is re-encoded, which is
+ * fine because these are flat backgrounds without nine-patch markers.
+ */
+private fun neutraliseRgba(bytes: ByteArray): ByteArray {
+    val source = javax.imageio.ImageIO.read(bytes.inputStream())
+    var changed = false
+    for (y in 0 until source.height) {
+        for (x in 0 until source.width) {
+            val argb = source.getRGB(x, y)
+            val a = (argb ushr 24) and 0xFF
+            if (a == 0) continue
+            val r = (argb ushr 16) and 0xFF
+            val g = (argb ushr 8) and 0xFF
+            val b = argb and 0xFF
+            val luminance = r * 0.299 + g * 0.587 + b * 0.114
+            if (luminance < 120 && b > r) {
+                val grey = (luminance * 0.45).toInt().coerceIn(0, 255)
+                source.setRGB(x, y, (a shl 24) or (grey shl 16) or (grey shl 8) or grey)
+                changed = true
+            }
+        }
+    }
+    if (!changed) return bytes
+    val out = java.io.ByteArrayOutputStream()
+    javax.imageio.ImageIO.write(source, "png", out)
+    return out.toByteArray()
+}
+
+private fun updateCrc(bytes: ByteArray, offset: Int, length: Int) {
+    val crc = java.util.zip.CRC32()
+    crc.update(bytes, offset + 4, 4 + length)
+    val value = crc.value.toInt()
+    val crcAt = offset + 8 + length
+    bytes[crcAt] = (value ushr 24).toByte()
+    bytes[crcAt + 1] = (value ushr 16).toByte()
+    bytes[crcAt + 2] = (value ushr 8).toByte()
+    bytes[crcAt + 3] = value.toByte()
+}
+
 @Suppress("unused")
 val amoledPatch = patch(
     name = "AMOLED dark theme",
@@ -143,6 +249,14 @@ val amoledPatch = patch(
         // Colour state lists can carry their own literals (selection/tint colours).
         listDecodableFiles("res/color*/*.xml").forEach { path ->
             resourceXml(path).use { selector -> selector.remapNavyColours() }
+        }
+
+        // Nine-patch backgrounds are palette PNGs; neutralise the navy in their palette.
+        NAVY_BACKGROUND_PNGS.forEach { name ->
+            listDecodableFiles("res/drawable*/$name.png").forEach { path ->
+                val file = resourceFile(path)
+                file.writeBytes(neutraliseNavyPng(file.readBytes()))
+            }
         }
     }
 }
