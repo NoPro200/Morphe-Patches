@@ -30,6 +30,10 @@ val patchListGeneratorClasspath = configurations.create("patchListGeneratorClass
 
 dependencies {
     compileOnly(libs.gson)
+
+    // Provides the shared settings/preference framework (preference screens, resource helpers).
+    implementation(libs.morphe.patches.library)
+
     patchListGeneratorClasspath(libs.gson)
 
     // Android API level 26 is the minimum API the patches are compiled for (see buildAndroid).
