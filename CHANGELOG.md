@@ -1,3 +1,9 @@
+## [1.3.1](https://github.com/NoPro200/Morphe-Patches/compare/v1.3.0...v1.3.1) (2026-12-11)
+
+### 🐛 Bug Fixes
+
+* **carly:** match the official settings host injection ([eb9de4a](https://github.com/NoPro200/Morphe-Patches/commit/eb9de4a502c8b7397c051dd16806fb355378a74e))
+
 ## [1.3.0](https://github.com/NoPro200/Morphe-Patches/compare/v1.2.1...v1.3.0) (2026-12-11)
 
 ### ✨ New Features
