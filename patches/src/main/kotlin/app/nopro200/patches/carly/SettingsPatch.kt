@@ -3,6 +3,7 @@ package app.nopro200.patches.carly
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.util.addMethod
 import app.morphe.patches.all.misc.resources.addAppResources
 import app.morphe.patches.all.misc.resources.addResourcesPatch
@@ -106,6 +107,36 @@ val carlySettingsPatch = patch(
                     return-void
                 """,
             )
+        }
+
+        // The activity the settings reuse is not exported, so it gets an intent filter for the
+        // Morphe intent, and a launcher alias so the screen is reachable from the home screen.
+        resourceXml("AndroidManifest.xml").use { manifest ->
+            val application = manifest.elements("application").first()
+
+            val activity = application.elements("activity").firstOrNull {
+                it.attribute("android:name") == "com.google.android.gms.common.api.GoogleApiActivity"
+            } ?: return@use
+
+            activity.setAttribute("android:exported", "true")
+            activity.appendChild("intent-filter") {
+                setAttribute("android:priority", "999")
+                appendChild("action") { setAttribute("android:name", "android.intent.action.MAIN") }
+                appendChild("category") { setAttribute("android:name", "android.intent.category.DEFAULT") }
+                appendChild("data") { setAttribute("android:scheme", "morphe_settings_intent") }
+            }
+
+            application.appendChild("activity-alias") {
+                setAttribute("android:name", "app.nopro200.extension.settings.SettingsAlias")
+                setAttribute("android:targetActivity", "com.google.android.gms.common.api.GoogleApiActivity")
+                setAttribute("android:exported", "true")
+                setAttribute("android:label", "Carly Morphe settings")
+                setAttribute("android:icon", "@mipmap/icon_launcher")
+                appendChild("intent-filter") {
+                    appendChild("action") { setAttribute("android:name", "android.intent.action.MAIN") }
+                    appendChild("category") { setAttribute("android:name", "android.intent.category.LAUNCHER") }
+                }
+            }
         }
     }
 

@@ -35,6 +35,13 @@ public class CarlyActivityHook extends BaseActivityHook {
         // The app is dark themed.
         Utils.setIsDarkModeEnabled(true);
 
+        // When launched from the launcher alias there is no Morphe intent data, so retag it.
+        // Without it the base hook treats the launch as unknown and shows a blank screen.
+        Intent intent = parentActivity.getIntent();
+        if (intent != null && !MORPHE_SETTINGS_INTENT.equals(intent.getDataString())) {
+            intent.setData(Uri.parse(MORPHE_SETTINGS_INTENT));
+        }
+
         BaseActivityHook.initialize(new CarlyActivityHook(), parentActivity);
     }
 
