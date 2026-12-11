@@ -160,15 +160,19 @@ object IsFullVersionOrEquivalentFingerprint : Fingerprint(
 )
 
 /**
- * Reads the `com.google.app.id` and `com.google.android.gms.version` meta-data entries
- * and caches the result. Returns early so no Play Services install is required.
+ * The Play Services availability check every caller funnels through. Returning 0
+ * reports SUCCESS, so no Play Services installation and no signature match is required.
+ *
+ * This is deliberately the two-argument overload: the `zzae.zzb(Context)` metadata
+ * reader is a red herring, because returning 0 from it makes this method throw
+ * `GooglePlayServicesMissingManifestValueException`.
  */
 object GooglePlayUtilityFingerprint : Fingerprint(
-    definingClass = "Lcom/google/android/gms/common/internal/zzae;",
+    definingClass = "Lcom/google/android/gms/common/GooglePlayServicesUtilLight;",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
-    name = "zzb",
+    name = "isGooglePlayServicesAvailable",
     returnType = "I",
-    parameters = listOf("L"),
+    parameters = listOf("L", "I"),
 )
 
 /** Throws "Google Play Services not available" when the availability check failed. */
