@@ -1,6 +1,7 @@
 package app.nopro200.patches.carly
 
 import app.morphe.patcher.Fingerprint
+import com.android.tools.smali.dexlib2.AccessFlags
 
 private const val APPLICATION_CLASS = "Lcom/ivini/application/CarlyApplication;"
 private const val APP_FEATURE_CLASS = "Lcom/ivini/carly2/appfeatures/AppFeatureKt;"
@@ -156,4 +157,34 @@ object IsFullVersionOrEquivalentFingerprint : Fingerprint(
     definingClass = "Lcom/ivini/maindatamanager/MainDataManager;",
     name = "isFullVersionOrEquivalent_allMakes",
     returnType = "Z",
+)
+
+/**
+ * Reads the `com.google.app.id` and `com.google.android.gms.version` meta-data entries
+ * and caches the result. Returns early so no Play Services install is required.
+ */
+object GooglePlayUtilityFingerprint : Fingerprint(
+    definingClass = "Lcom/google/android/gms/common/internal/zzae;",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    name = "zzb",
+    returnType = "I",
+    parameters = listOf("L"),
+)
+
+/** Throws "Google Play Services not available" when the availability check failed. */
+object ServiceCheckFingerprint : Fingerprint(
+    definingClass = "Lcom/google/android/gms/common/GooglePlayServicesUtilLight;",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = "V",
+    parameters = listOf("L", "I"),
+    strings = listOf("Google Play Services not available"),
+)
+
+/** The launcher activity, where the GmsCore presence is checked. */
+object LoginMainActivityOnCreateFingerprint : Fingerprint(
+    definingClass = "Lcom/ivini/login/ui/LoginMainActivity;",
+    accessFlags = listOf(AccessFlags.PROTECTED),
+    name = "onCreate",
+    returnType = "V",
+    parameters = listOf("L"),
 )
