@@ -2,6 +2,10 @@ package app.nopro200.patches.carly
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.all.misc.resources.addAppResources
+import app.morphe.patches.all.misc.resources.addResourcesPatch
+import app.morphe.patches.all.misc.resources.localesDefault
+import app.morphe.patches.all.misc.resources.setAddResourceLocale
 import app.nopro200.patches.shared.COMPATIBILITY_CARLY
 
 /**
@@ -33,11 +37,19 @@ val amoledPatch = patch(
     name = "AMOLED dark theme",
     description = "Turns the app's navy and grey backgrounds, gradients and input fields pure black so " +
         "they use less power on OLED screens. Text and accent colours stay as they are.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(COMPATIBILITY_CARLY)
 
+    dependsOn(addResourcesPatch)
+
     execute {
+        // The colour getters cover the Compose screens. The XML/DataBinding screens read colour
+        // *resources* through theme attributes instead, so those are overridden too, or most of
+        // the app stays navy.
+        setAddResourceLocale(localesDefault)
+        addAppResources("carly")
+
         AMOLED_COLOURS.forEach { (fingerprint, colour) ->
             fingerprint.method.addInstructions(
                 0,

@@ -5,7 +5,7 @@
     {
       "name": "AMOLED dark theme",
       "description": "Turns the app's navy and grey backgrounds, gradients and input fields pure black so they use less power on OLED screens. Text and accent colours stay as they are.",
-      "default": false,
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {
