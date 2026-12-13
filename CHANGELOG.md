@@ -1,3 +1,9 @@
+## [1.4.0](https://github.com/NoPro200/Morphe-Patches/compare/v1.3.6...v1.4.0) (2026-12-13)
+
+### ✨ New Features
+
+* **airconsole:** add premium unlock and AMOLED patches ([04ea871](https://github.com/NoPro200/Morphe-Patches/commit/04ea871c9e27879e52234c0f1ae1c20bd8880b51))
+
 ## [1.3.6](https://github.com/NoPro200/Morphe-Patches/compare/v1.3.5...v1.3.6) (2026-12-11)
 
 ### 🐛 Bug Fixes
