@@ -3,7 +3,7 @@ package app.nopro200.patches.airconsole
 import app.morphe.patcher.patch.patch
 import app.nopro200.patches.shared.COMPATIBILITY_AIRCONSOLE
 
-@Suppress("unused")
+@SuppressWarnings("unused")
 val airConsoleUnlockPremiumPatch = patch(
     name = "Unlock premium",
     description = "Reports the controller as an AirConsole Hero device, so premium-only games " +

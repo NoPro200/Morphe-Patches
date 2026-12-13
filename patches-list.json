@@ -186,64 +186,6 @@
       "options": []
     },
     {
-      "name": "Settings",
-      "description": "Adds the Morphe settings, reachable from the app.",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "com.airconsole.controller",
-          "name": "AirConsole — Multiplayer games",
-          "description": null,
-          "apkFileType": "XAPK_REQUIRED",
-          "appIconColor": "#00C853",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.8.27",
-              "versionCodes": {
-                "ARM64_V8A": 605087
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Settings",
-      "description": "Adds the Morphe settings, reachable from the app.",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "com.iViNi.bmwhatLite",
-          "name": "Carly — OBD2 car scanner",
-          "description": null,
-          "apkFileType": "XAPK_REQUIRED",
-          "appIconColor": "#EC8502",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "50.08",
-              "versionCodes": {
-                "ARM64_V8A": 50012
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Unlock premium",
       "description": "Reports the controller as an AirConsole Hero device, so premium-only games start, more than two players can join and the session has no ad breaks. The flag is shared through the game console, so it also applies to everyone in the lobby and the screen, for as long as this device is connected. No Play purchase is involved, so the account itself stays free.",
       "default": true,

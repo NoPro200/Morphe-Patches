@@ -81,15 +81,9 @@ public final class AirConsoleWebViewHook {
                 if (apply() && window.app && window.app.gc && window.app.gc.data
                         && window.app.gc.data.premium) {
                   clearInterval(timer);
-                  console.info("[Morphe] premium active, device flag: "
-                          + window.app.gc.data.premium);
                 }
               }, 500);
               apply();
-              window.addEventListener("load", function () {
-                console.info("[Morphe] userData.premium="
-                        + (window.userData && window.userData.premium));
-              });
             })();
             </script>
             """;
@@ -125,8 +119,8 @@ public final class AirConsoleWebViewHook {
      */
     public static WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
         try {
-            // The app has no application class the extension could hook, and this runs before any
-            // settings UI exists, so the context is taken from the WebView on first use.
+            // The app has no application class the extension could hook, and this runs before
+            // anything else of the extension, so the context is taken from the WebView on first use.
             if (!Utils.isContextSet()) {
                 Utils.setContext(view.getContext().getApplicationContext());
             }
@@ -141,17 +135,11 @@ public final class AirConsoleWebViewHook {
                 return null;
             }
 
-            if (path.equals(PURCHASE_PATH) && AirConsoleSettings.UNLOCK_PREMIUM.get()) {
+            if (path.equals(PURCHASE_PATH)) {
                 return purchaseResponse();
             }
 
             if (!isControllerPage(url, path)) {
-                return null;
-            }
-
-            boolean premium = AirConsoleSettings.UNLOCK_PREMIUM.get();
-            boolean amoled = AirConsoleSettings.AMOLED.get();
-            if (!premium && !amoled) {
                 return null;
             }
 
@@ -160,22 +148,10 @@ public final class AirConsoleWebViewHook {
                 Logger.printInfo(() -> "AirConsole page fetch failed: " + url);
                 return null;
             }
-            Logger.printInfo(() -> "AirConsole page patched: " + url);
 
-            if (premium) {
-                html = html.replace(PREMIUM_FALSE_SPACED, "\"premium\": true")
-                        .replace(PREMIUM_FALSE, "\"premium\":true");
-            }
-
-            StringBuilder head = new StringBuilder();
-            if (amoled) {
-                head.append(AMOLED_STYLE);
-            }
-            if (premium) {
-                head.append(PREMIUM_SCRIPT);
-            }
-
-            html = insertBeforeHeadEnd(html, head.toString());
+            html = html.replace(PREMIUM_FALSE_SPACED, "\"premium\": true")
+                    .replace(PREMIUM_FALSE, "\"premium\":true");
+            html = insertBeforeHeadEnd(html, AMOLED_STYLE + PREMIUM_SCRIPT);
 
             return new WebResourceResponse("text/html", "utf-8",
                     new ByteArrayInputStream(html.getBytes(StandardCharsets.UTF_8)));

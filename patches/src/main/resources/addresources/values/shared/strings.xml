@@ -300,6 +300,5 @@ If you want the most trouble free experience, then &lt;b>uninstall&lt;/b> this a
     <string name="morphe_settings_group_app_title">App</string>
     <string name="morphe_settings_group_miscellaneous_title">Miscellaneous</string>
     <string name="morphe_settings_group_integrations_title">Integrations</string>
-    <string name="morphe_settings_group_general_title">General</string>
     <string name="morphe_main_screen_title">Morphe</string>
 </resources>
