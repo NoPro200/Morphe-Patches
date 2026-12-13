@@ -1,6 +1,18 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.3.6** (`main`) · **7 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.3.6** (`main`) · **10 patches** across **2 apps** · back to [README](README.md)
+
+---
+
+## AirConsole — Multiplayer games (com.airconsole.controller)
+
+**Supported versions:** `2.8.27`
+
+| Patch | Details |
+|---|---|
+| **AMOLED dark theme** | Turns the black and grey surfaces of the controller into pure black, so they use less power on OLED screens. Text, the green accent and the red error banner stay as they are. |
+| **Settings** | Adds the Morphe settings, reachable from the app. |
+| **Unlock premium** | Reports the controller as an AirConsole Hero device, so premium-only games start, more than two players can join and the session has no ad breaks. The flag is shared through the game console, so it also applies to everyone in the lobby and the screen, for as long as this device is connected. No Play purchase is involved, so the account itself stays free. |
 
 ---
 

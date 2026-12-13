@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="morphe_airconsole_unlock_premium_title">Unlock premium</string>
+    <string name="morphe_airconsole_unlock_premium_summary">Report this phone as a Hero device: premium-only games start, more than two players can join and the session has no ad breaks. Applies to the whole lobby while this phone is connected.</string>
+    <string name="morphe_airconsole_amoled_title">AMOLED dark theme</string>
+    <string name="morphe_airconsole_amoled_summary">Turn the grey surfaces of the controller black to save power on OLED screens.</string>
+</resources>
